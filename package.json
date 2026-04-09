@@ -1,0 +1,16 @@
+{
+  "name": "council-of-ais",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "apps/web",
+    "worker"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace @council/web run dev",
+    "build:web": "npm --workspace @council/web run build",
+    "dev:worker": "npm --workspace @council/worker run dev",
+    "deploy:worker": "npm --workspace @council/worker run deploy",
+    "typecheck": "npm run -ws typecheck"
+  }
+}
