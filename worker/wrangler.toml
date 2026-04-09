@@ -1,0 +1,39 @@
+name = "council-of-ais-worker"
+main = "src/index.ts"
+compatibility_date = "2026-04-09"
+
+[observability]
+enabled = true
+
+[ai]
+binding = "AI"
+
+[[vectorize]]
+binding = "VECTORIZE"
+index_name = "council-intents"
+
+[[vectorize]]
+binding = "FACTS_VECTORIZE"
+index_name = "council-facts"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "council_d1"
+database_id = "TODO_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "RAW_STREAMS"
+bucket_name = "council-raw-streams"
+
+[vars]
+ROUTER_CONFIDENCE_THRESHOLD = "0.72"
+SLIDING_WINDOW_SIZE = "20"
+SUMMARY_TRIGGER_COUNT = "40"
+
+# TODO: set as wrangler secrets
+# wrangler secret put ANTHROPIC_API_KEY
+# wrangler secret put OPENAI_API_KEY
+# wrangler secret put GOOGLE_API_KEY
+# wrangler secret put LANGFUSE_PUBLIC_KEY
+# wrangler secret put LANGFUSE_SECRET_KEY
